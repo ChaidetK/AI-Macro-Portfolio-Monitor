@@ -1,0 +1,128 @@
+{
+  "name": "CK X AI Macro Portfolio Monitor V1",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "24283db1-7900-4858-a026-b6102210d1ca",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ea77d7c-5a8d-4e85-9361-912355d69e18",
+              "name": "news",
+              "value": "Fed signals delayed rate cuts while DXY strengthens and Bitcoin pulls back.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "699f1b4c-9634-4814-b168-95c018d9df56",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are my personal macro market analyst.\n\nAnalyze this financial news:\n\n{{ $json.news }}\n\nReturn the answer in Thai only.\n\nUse clean Markdown format with real line breaks.\nDo not write \"\\n\" as text.\nDo not write one long paragraph.\n\nUse this format exactly:\n\n📌 Market Risk Status:\nGuarded / Neutral / Risk-On / Risk-Off\n\n🧠 Key Summary:\n- ...\n- ...\n\n₿ Impact on BTC:\n- ...\n- ...\n\n🥇 Impact on Gold:\n- ...\n- ...\n\n💵 Impact on DXY:\n- ...\n- ...\n\n🎯 Suggested Action:\n- ...\n\n⭐ Confidence Score:\n4/5",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "244b20bc-90f7-4065-9286-a48e485879c9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        208
+      ],
+      "id": "b57e0ea5-a799-4e39-8404-b8e64945e8e0",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "58888642-9c38-4670-a0b2-45024dafadf4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9ceb890da4a57c039f2087db56db5ca454920d19fbc554d6ac4dfa921920e03f"
+  },
+  "id": "hDuqKnb8xJoWUPaG",
+  "tags": []
+}
